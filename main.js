@@ -6,6 +6,7 @@ function sendForm(form) {
   var p = { access_key: FORM_KEY, subject: d._subject || 'Nouveau message depuis fredkopp.com', from_name: 'fredkopp.com' };
   Object.keys(d).forEach(function (k) { if (k.charAt(0) !== '_') { p[k] = d[k]; } });
   if (d.email) { p.replyto = d.email; }
+  if (d._honey) { p.botcheck = true; }
   return fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(p) })
     .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) { throw new Error(); } return j; }); });
 }
