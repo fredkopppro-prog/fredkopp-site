@@ -90,7 +90,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="styles.css?v=20261114h">
+<link rel="stylesheet" href="styles.css?v=20261130t">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -366,8 +366,18 @@
       <p class="psi-lcp" id="psi-lcp"></p>
       <p class="psi-verdict" id="psi-verdict"></p>
       <div class="psi-impact" id="psi-impact" hidden></div>
-      <div class="btns" style="justify-content:center; margin-top:28px;">
-        <a class="btn" href="#contact" id="psi-cta" data-besoin="Un audit de mon site">Recevoir l'audit complet · 250 €</a>
+      <div class="psi-lead">
+        <p class="psi-lead-t">Recevez ce résultat par e&#8209;mail</p>
+        <p class="psi-lead-s">Avec 3 conseils concrets pour votre site, rédigés par Fred. Gratuit, sans newsletter.</p>
+        <form class="psi-form" id="psi-lead-form" novalidate>
+          <label class="hp" for="psi-lead-mail">Votre e-mail</label>
+          <input id="psi-lead-mail" name="email" type="email" autocomplete="email" placeholder="votre@email.fr" required>
+          <button class="btn" type="submit">Recevoir</button>
+        </form>
+        <p class="psi-lead-msg" id="psi-lead-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="btns" style="justify-content:center; margin-top:24px;">
+        <a class="btn btn--ghost" href="#contact" id="psi-cta" data-besoin="Un audit de mon site">Ou demander l'audit complet&nbsp;·&nbsp;250&nbsp;€</a>
       </div>
       <p class="psi-src">Mesures fournies par Google PageSpeed Insights. L'audit complet va plus loin : message, parcours, prise de contact.</p>
     </div>
@@ -473,6 +483,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=20261130w"></script>
+<script src="main.js?v=20261130t"></script>
 </body>
 </html>
