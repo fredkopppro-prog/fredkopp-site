@@ -1,5 +1,15 @@
-/* Les messages du formulaire arrivent sur cette adresse (service gratuit FormSubmit). */
-var FORM_ENDPOINT = 'https://formsubmit.co/ajax/fred.kopp.pro@gmail.com';
+/* Les messages du formulaire arrivent sur fred.kopp.pro@gmail.com via Web3Forms (clé publique, sans secret). */
+var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+var FORM_KEY = 'd5e2c262-f07e-46d2-806e-05a1443e6813';
+function sendForm(form) {
+  var d = Object.fromEntries(new FormData(form));
+  var p = { access_key: FORM_KEY, subject: d._subject || 'Nouveau message depuis fredkopp.com', from_name: 'fredkopp.com' };
+  Object.keys(d).forEach(function (k) { if (k.charAt(0) !== '_') { p[k] = d[k]; } });
+  if (d.email) { p.replyto = d.email; }
+  if (d._honey) { p.botcheck = true; }
+  return fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(p) })
+    .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) { throw new Error(); } return j; }); });
+}
 
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,9 +50,8 @@ var FORM_ENDPOINT = 'https://formsubmit.co/ajax/fred.kopp.pro@gmail.com';
         msg.textContent = 'Aperçu : le formulaire sera actif une fois le site en ligne.';
         return;
       }
-      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) })
-        .then(function (r) {
-          if (!r.ok) { throw new Error(); }
+      sendForm(form)
+        .then(function () {
           form.reset();
           msg.textContent = 'Merci, votre message est bien parti. Réponse sous 24 heures.';
         })
@@ -114,8 +123,8 @@ var FORM_ENDPOINT = 'https://formsubmit.co/ajax/fred.kopp.pro@gmail.com';
     var d = data();
     if (!d.nom || !/^\S+@\S+\.\S+$/.test(d.email)) { say('Indiquez votre nom et un e-mail valide.', true); return; }
     if (!live) { say('Aperçu : le formulaire sera actif une fois le site en ligne.'); return; }
-    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) })
-      .then(function (r) { if (!r.ok) { throw new Error(); } form.reset(); say('Merci, votre message est bien parti. Réponse sous 24 heures.'); })
+    sendForm(form)
+      .then(function () { form.reset(); say('Merci, votre message est bien parti. Réponse sous 24 heures.'); })
       .catch(function () { say("L'envoi n'a pas abouti. Écrivez directement à " + EMAIL + '.', true); });
   });
   pop.querySelector('#pop-mailbtn').addEventListener('click', function () {
