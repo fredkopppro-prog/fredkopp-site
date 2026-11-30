@@ -264,6 +264,22 @@ function sendForm(form) {
       requestAnimationFrame(function () { requestAnimationFrame(function () { d.querySelector('.val').style.strokeDashoffset = C * (1 - v / 100); }); });
     });
   }
+  var lastTest = '';
+  var lf = document.getElementById('psi-lead-form'), lmsg = document.getElementById('psi-lead-msg');
+  if (lf) {
+    lf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mail = lf.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { lmsg.textContent = 'Entrez une adresse e-mail valide.'; lf.email.focus(); return; }
+      var b = lf.querySelector('button'); b.disabled = true; lmsg.textContent = 'Envoi…';
+      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ access_key: FORM_KEY, subject: 'Test de site : résultat à envoyer', from_name: 'fredkopp.com', email: mail, replyto: mail, test: lastTest || 'Résultat non disponible' }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) { throw new Error(); } }); })
+        .then(function () { lf.reset(); lmsg.textContent = 'C\u2019est noté : vous recevez votre résultat et 3 conseils sous 24 heures.'; })
+        .catch(function () { lmsg.textContent = "L'envoi n'a pas abouti. Écrivez à fred@fredkopp.com."; })
+        .then(function () { b.disabled = false; });
+    });
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var url = normalize(input.value);
@@ -280,6 +296,7 @@ function sendForm(form) {
       document.getElementById('psi-verdict').textContent = verdict(scores, lcp ? lcp.numericValue / 1000 : 0);
       impact(scores, lcp ? lcp.numericValue / 1000 : 0);
       document.getElementById('psi-cta').setAttribute('data-projet', 'Audit de ' + url + ' (scores Google : vitesse ' + scores.performance + ', référencement ' + scores.seo + ').');
+      lastTest = 'Site testé : ' + url + ' · Scores Google (mobile) : vitesse ' + scores.performance + ', référencement ' + scores.seo + ', accessibilité ' + scores.accessibility + ', bonnes pratiques ' + scores['best-practices'] + (lcp ? ' · Affichage : ' + lcp.displayValue : '');
       scan.hidden = true; out.hidden = false; draw(scores);
     }).catch(function () {
       scan.hidden = true;

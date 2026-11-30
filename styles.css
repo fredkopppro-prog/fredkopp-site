@@ -575,3 +575,11 @@ body.menu-ouvert { overflow: hidden; }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
 .cta-court { display: none; }
 @media (max-width: 760px) { .cta-long { display: none; } .cta-court { display: inline; } }
+
+/* Test gratuit : récupérer l'e-mail */
+.psi-lead { max-width: 620px; margin: 40px auto 0; padding: 28px 24px; border-radius: 24px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.psi-lead-t { text-wrap: balance; margin: 0; font: 700 22px/1.25 var(--f-sans); color: #FFFFFF; }
+.psi-lead-s { margin: 8px 0 0; color: rgba(255,255,255,.82); }
+.psi-lead .psi-form { margin-top: 20px; }
+.psi-lead-msg { margin: 14px 0 0; min-height: 1.4em; color: #FFFFFF; font-weight: 500; }
+.psi-out .btn.btn--ghost { background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
