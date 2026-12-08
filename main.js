@@ -420,3 +420,14 @@ function sendForm(form) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { fermerMenu(true); } });
   window.addEventListener('resize', function () { if (window.innerWidth > 760 && !panel.hidden) { fermerMenu(false); } });
 })();
+
+/* Barre d'appel fixe sur téléphone */
+(function () {
+  if (document.querySelector('.barre-appel')) { return; }
+  var bar = document.createElement('div'); bar.className = 'barre-appel';
+  bar.innerHTML = '<a class="ba-tel" href="tel:+33671918798" data-goatcounter-click="tel-barre-mobile">Appeler</a>' +
+    '<a class="ba-rdv" href="https://calendar.app.google/M1YHv9GtAptPy2y47" target="_blank" rel="noopener" data-goatcounter-click="appel-barre-mobile">Réserver un appel gratuit</a>';
+  document.body.appendChild(bar);
+  document.body.classList.add('avec-barre-appel');
+  if (window.goatcounter && window.goatcounter.bind_events) { try { window.goatcounter.bind_events(); } catch (e) {} }
+})();

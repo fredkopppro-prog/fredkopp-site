@@ -583,3 +583,14 @@ body.menu-ouvert { overflow: hidden; }
 .psi-lead .psi-form { margin-top: 20px; }
 .psi-lead-msg { margin: 14px 0 0; min-height: 1.4em; color: #FFFFFF; font-weight: 500; }
 .psi-out .btn.btn--ghost { background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
+
+/* Barre d'appel fixe (téléphone uniquement) */
+.barre-appel { display: none; }
+@media (max-width: 760px) {
+  .barre-appel { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .barre-appel a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .barre-appel .ba-tel { flex: 0 0 34%; border: 1.5px solid var(--accent); color: var(--accent); background: #fff; }
+  .barre-appel .ba-rdv { background: var(--accent); color: #fff; }
+  body.avec-barre-appel { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  body.menu-ouvert .barre-appel, html.portal-open .barre-appel { display: none; }
+}
