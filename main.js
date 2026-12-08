@@ -404,9 +404,10 @@ function sendForm(form) {
   var f = document.createElement('a'); f.href = base + '#faq'; f.textContent = 'Questions fréquentes'; nav.appendChild(f);
 
   var bas = document.createElement('div'); bas.className = 'menu-mobile-bas';
-  var b = document.createElement('a'); b.className = 'btn'; b.href = base + '#contact'; b.textContent = 'Comment puis-je vous aider ?';
+  var b = document.createElement('a'); b.className = 'btn'; b.href = base + '#contact'; b.textContent = 'Parler de mon projet';
   var m = document.createElement('a'); m.className = 'mail'; m.href = 'mailto:fred@fredkopp.com'; m.textContent = 'fred@fredkopp.com';
-  bas.appendChild(b); bas.appendChild(m);
+  var tel = document.createElement('a'); tel.className = 'mail'; tel.href = 'tel:+33671918798'; tel.textContent = '06 71 91 87 98';
+  bas.appendChild(b); bas.appendChild(tel); bas.appendChild(m);
 
   panel.appendChild(top); panel.appendChild(nav); panel.appendChild(bas);
   document.body.appendChild(panel);
